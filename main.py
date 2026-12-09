@@ -9,7 +9,6 @@ with open(annotation_file, "r", encoding="utf-8") as file:
     lines = file.readlines()
 
 print("BENGALI OCR PROJECT")
-print("-------------------")
 
 print("Total annotation lines:", len(lines))
 
@@ -22,8 +21,7 @@ for line in lines[:5]:
         image_name, bengali_text = parts
         print("Image:", image_name)
         print("Bengali text:", bengali_text)
-        print("-------------------")
-
+        
 
 import os
 
@@ -89,9 +87,8 @@ import cv2
 import matplotlib.pyplot as plt
 import os
 
-# ---------------------------------
+
 # STEP 1: Load the training labels
-# ---------------------------------
 
 annotation_file = Path("dataset/train/train_gt.txt")
 
@@ -99,7 +96,6 @@ with open(annotation_file, "r", encoding="utf-8") as file:
     lines = file.readlines()
 
 print("BENGALI OCR PROJECT")
-print("-------------------")
 
 print("Total annotation lines:", len(lines))
 
@@ -112,12 +108,10 @@ for line in lines[:5]:
         image_name, bengali_text = parts
         print("Image:", image_name)
         print("Bengali text:", bengali_text)
-        print("-------------------")
+        
 
 
-# ---------------------------------
 # STEP 2: Select the first image
-# ---------------------------------
 
 if len(lines) == 0:
     print("No annotation data found!")
@@ -136,9 +130,8 @@ else:
     print("Correct Bengali text:", bengali_text)
 
 
-    # ---------------------------------
     # STEP 3: Read the image
-    # ---------------------------------
+
 
     image = cv2.imread(image_path)
 
@@ -147,9 +140,7 @@ else:
 
     else:
 
-        # ---------------------------------
         # STEP 4: Convert to grayscale
-        # ---------------------------------
 
         gray = cv2.cvtColor(
             image,
@@ -157,9 +148,7 @@ else:
         )
 
 
-        # ---------------------------------
         # STEP 5: Global thresholding
-        # ---------------------------------
 
         _, threshold = cv2.threshold(
             gray,
@@ -169,9 +158,7 @@ else:
         )
 
 
-        # ---------------------------------
         # STEP 6: Adaptive thresholding
-        # ---------------------------------
 
         adaptive = cv2.adaptiveThreshold(
             gray,
@@ -183,9 +170,7 @@ else:
         )
 
 
-        # ---------------------------------
         # STEP 7: Display all images
-        # ---------------------------------
 
         plt.figure(figsize=(14, 5))
 
@@ -221,9 +206,7 @@ import cv2
 import matplotlib.pyplot as plt
 import os
 
-# =====================================
-# STEP 1: LOAD BENGALI DATASET LABELS
-# =====================================
+# STEP 1: LOAD BENGALI DATASET LABEL 
 
 annotation_file = Path("dataset/train/train_gt.txt")
 
@@ -231,7 +214,6 @@ with open(annotation_file, "r", encoding="utf-8") as file:
     lines = file.readlines()
 
 print("BENGALI OCR PROJECT")
-print("===================")
 
 print("Total annotation lines:", len(lines))
 
@@ -244,12 +226,9 @@ for line in lines[:5]:
         image_name, bengali_text = parts
         print("Image:", image_name)
         print("Bengali text:", bengali_text)
-        print("-------------------")
 
 
-# =====================================
 # STEP 2: SELECT FIRST IMAGE
-# =====================================
 
 if len(lines) == 0:
     print("No annotation data found!")
@@ -267,9 +246,8 @@ else:
     print("\nCorrect Bengali text:", bengali_text)
 
 
-    # =====================================
     # STEP 3: LOAD IMAGE
-    # =====================================
+    
 
     image = cv2.imread(image_path)
 
@@ -278,9 +256,8 @@ else:
 
     else:
 
-        # =====================================
+        
         # STEP 4: CONVERT TO GRAYSCALE
-        # =====================================
 
         gray = cv2.cvtColor(
             image,
@@ -288,16 +265,12 @@ else:
         )
 
 
-        # =====================================
         # STEP 5: REMOVE IMAGE NOISE
-        # =====================================
 
         denoised = cv2.medianBlur(gray, 3)
-
-
-        # =====================================
+        
         # STEP 6: GLOBAL THRESHOLDING
-        # =====================================
+        
 
         _, threshold = cv2.threshold(
             gray,
@@ -307,9 +280,9 @@ else:
         )
 
 
-        # =====================================
+        
         # STEP 7: ADAPTIVE THRESHOLDING
-        # =====================================
+        
 
         adaptive = cv2.adaptiveThreshold(
             denoised,
@@ -321,9 +294,9 @@ else:
         )
 
 
-        # =====================================
+    
         # STEP 8: DISPLAY ALL FIVE IMAGES
-        # =====================================
+    
 
         plt.figure(figsize=(16, 5))
 
